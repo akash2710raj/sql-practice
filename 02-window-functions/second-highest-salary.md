@@ -36,17 +36,7 @@ Try it yourself before opening this.
 <details>
 <summary>Show my answer</summary>
 
-**Approach:** Find the highest salary in a subquery, then take the highest salary below it.
-
-**Watch out:** `<` removes every row with the top salary, so ties are handled. If there is no second distinct salary, the result is `NULL`.
-
-```sql
-SELECT MAX(salary) AS second_highest_salary
-FROM employees
-WHERE salary < (SELECT MAX(salary) FROM employees);
-```
-
-### Alternative: DENSE_RANK
+### SQL
 
 **Approach:** Rank salaries from highest to lowest and keep rank 2. Change the number to get any other position.
 
@@ -61,6 +51,32 @@ WITH ranked AS (
 SELECT DISTINCT salary AS second_highest_salary
 FROM ranked
 WHERE rnk = 2;
+```
+
+### PySpark
+
+**Approach:** Rank salaries from highest to lowest with `dense_rank`, keep rank 2 and return the distinct value.
+
+**Watch out:** A window without `partitionBy` moves all rows into one partition. That is fine for this small table but slow on large data.
+
+```python
+from pyspark.sql import functions as F, Window
+
+employees_df = spark.table("employees")
+
+ranked = employees_df.withColumn(
+    "rnk",
+    F.dense_rank().over(Window.orderBy(F.col("salary").desc()))
+)
+
+second_highest = (
+    ranked
+    .filter(F.col("rnk") == 2)
+    .select(F.col("salary").alias("second_highest_salary"))
+    .distinct()
+)
+
+display(second_highest)
 ```
 
 </details>

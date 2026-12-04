@@ -1,4 +1,5 @@
 -- Made-up sample data for practice. Run in a Databricks SQL cell (or SQL editor) before solving.
+-- For PySpark, load a view in the same notebook: spark.table("employees")
 
 CREATE OR REPLACE TEMP VIEW employees AS
 SELECT * FROM VALUES
