@@ -1,0 +1,9 @@
+# Joins and aggregations
+
+Data: `sample-data/create_views.sql`. Save each solution as its own `.sql` file in this folder.
+
+1. Find departments whose average salary is above the company-wide average.
+2. List each employee with their manager's name, keeping employees who have no manager.
+3. Find customers who have never placed an order.
+4. Show total order amount per city, counting the duplicated order only once.
+5. Find customers with more than two distinct orders.
