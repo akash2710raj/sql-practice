@@ -12,16 +12,12 @@ Daily SQL practice: 2-3 problems, 30 minutes a day. Each solution has a short no
 | `04-interview-patterns/` | Duplicates, gaps and islands |
 | `sample-data/` | Made-up tables used by the problems |
 
-Each folder has a `problems.md`. Queries are written for Databricks SQL.
+Each topic folder has a `problems.md` list. Queries are written for Databricks SQL.
 
-## Solution format
+## How to practise
 
-One `.sql` file per problem, for example `02-window-functions/second-highest-salary.sql`:
+1. Open a problem file: question, sample data and expected output.
+2. Copy the sample data into Databricks and write your own query.
+3. If you're stuck, open **Show my answer** at the bottom of the file.
 
-```sql
--- Problem:
--- Approach:
--- Watch out:
-
-<query>
-```
+One file per problem, inside its topic folder, for example `02-window-functions/second-highest-salary.md`.

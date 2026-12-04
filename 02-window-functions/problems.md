@@ -1,8 +1,8 @@
 # Window functions
 
-Data: `sample-data/create_views.sql`. Save each solution as its own `.sql` file in this folder.
+Data: `sample-data/create_views.sql`. Each solved problem gets its own `.md` file in this folder.
 
-1. Find the second-highest distinct salary.
+1. [Find the second-highest distinct salary.](second-highest-salary.md)
 2. Find the employees with the top 3 distinct salaries in each department.
 3. Show each employee's salary next to their department's average.
 4. Find each customer's most recent order.
